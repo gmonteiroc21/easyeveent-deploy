@@ -1,0 +1,665 @@
+:root { font-family: system-ui, Arial, sans-serif; }
+body { margin: 0; background: #0b0f19; color: #e6eaf2; }
+a { color: inherit; text-decoration: none; }
+h1,h2 { margin: 0 0 12px; }
+
+.app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+.sidebar { padding: 16px; border-right: 1px solid #1c2433; background: #0f1524; display: flex; flex-direction: column; gap: 12px; }
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.brandLogo {
+  width: auto;
+  height: 36px;
+  object-fit: contain;
+  padding-left: -5px;
+}
+.nav { display: flex; flex-direction: column; gap: 8px; }
+.navItem {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: #c7d3ec;
+}
+
+.navItem:hover {
+  background: #121a2c;
+}
+
+.navItem.active {
+  background: rgba(255, 156, 42, 0.18);
+  border: 1px solid #b84d06;
+  color: #ffffff;
+}
+
+.sidebarLogout {
+  margin-top: auto;
+}
+
+.content { padding: 24px; }
+
+.center { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+.card { width: 100%; max-width: 420px; background: #0f1524; border: 1px solid #1c2433; border-radius: 12px; padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+
+label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+input { padding: 10px 12px; border-radius: 10px; border: 1px solid #1c2433; background: #0b0f19; color: #e6eaf2; }
+textarea { padding: 10px 12px; border-radius: 10px; border: 1px solid #1c2433; background: #0b0f19; color: #e6eaf2; resize: vertical; }
+select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #1c2433;
+  background: #0b0f19;
+  color: #e6eaf2;
+}
+.error { color: #ff9090; font-size: 12px; }
+.alert { background: #2a1620; border: 1px solid #5a1f2f; padding: 10px 12px; border-radius: 10px; }
+
+.btn { padding: 10px 12px; border-radius: 10px; border: 1px solid #1c2433; background: #121a2c; color: #e6eaf2; cursor: pointer; }
+.btn.primary { background: rgba(255, 156, 42, 0.18); border-color: #b84d06; }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.pageHeader { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.muted { opacity: .7; margin: 0; }
+
+.toolbar { display: grid; grid-template-columns: 1fr 200px 240px 1fr; gap: 10px; margin: 12px 0 16px; }
+.toolbar input, .toolbar select { width: 100%; }
+.eventsToolbar {
+  grid-template-columns: 200px 240px 280px;
+  gap: 10px;
+}
+.eventsToolbar .dateRangePicker {
+  width: 100%;
+  justify-self: stretch;
+}
+
+.dateFilters { display: flex; gap: 10px; justify-content: flex-end; }
+.dateFilters label { display: flex; flex-direction: column; gap: 6px; font-size: 12px; opacity: .9; }
+.dateFilters input { min-width: 150px; }
+
+.tableWrap { overflow: auto; border: 1px solid #1c2433; border-radius: 12px; }
+.table { width: 100%; border-collapse: collapse; background: #0f1524; }
+.table th, .table td { padding: 10px 12px; border-bottom: 1px solid #1c2433; text-align: left; }
+.table th { font-size: 12px; opacity: .8; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.flash {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #1c2433;
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 1400;
+  min-width: 280px;
+  max-width: min(420px, calc(100vw - 32px));
+}
+.flash.success { background: #102318; border-color: #1c4a2d; }
+.flash.error { background: #2a1620; border-color: #5a1f2f; }
+
+.linkBtn { background: transparent; border: none; color: #9fb6ff; cursor: pointer; padding: 0; }
+
+.empty { padding: 16px; border: 1px dashed #1c2433; border-radius: 12px; opacity: .9; }
+
+.modalBackdrop { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: grid; place-items: center; padding: 16px; z-index: 1000; }
+.modal { width: min(820px, 100%); background: #0f1524; border: 1px solid #1c2433; border-radius: 12px; padding: 14px; }
+.modalHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.modalFooter { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+
+.eventDetailsModal {
+  width: min(980px, 100%);
+  background: #0f1524;
+  border: 1px solid #1c2433;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.eventDetailsBannerWrap {
+  position: relative;
+  height: 240px;
+  border-bottom: 1px solid #1c2433;
+}
+
+.eventDetailsBanner {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eventDetailsTopActions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.eventDetailsClose {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #1c2433;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #121a2c;
+  color: #e6eaf2;
+  cursor: pointer;
+}
+
+.eventSettingsContainer {
+  position: relative;
+}
+
+.eventDetailsContent {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+.eventDetailsMain h3 {
+  margin: 0 0 10px;
+}
+
+.eventDetailsMain p {
+  margin: 0;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.eventDetailsSide {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eventSettingsTrigger {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid #1c2433;
+  background: #121a2c;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.eventSettingsMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 140px;
+  background: #0f1524;
+  border: 1px solid #1c2433;
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 3;
+}
+
+.eventDetailsActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.eventPurchaseSection {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eventPurchaseSection h3 {
+  margin: 0;
+}
+
+.eventPurchaseForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.eventPurchaseForm label {
+  width: 100%;
+}
+
+.eventPurchaseForm .eventDetailsActions {
+  grid-column: 1 / -1;
+}
+
+.form { display: flex; flex-direction: column; gap: 10px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+.btn.danger { background: #2a1620; border-color: #5a1f2f; }
+
+.dashboardSummary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  background: #0f1524;
+  border: 1px solid #1c2433;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.dashboardSummary .summaryLabel {
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.dashboardSummary strong {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.dashboardSearch {
+  margin: 8px 0 16px;
+  max-width: 420px;
+}
+
+.eventsToolbar .location {
+  width: 200px;
+  justify-self: start;
+}
+
+.dateRangePicker {
+  position: relative;
+}
+
+.dateRangePopover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 320px;
+  background: #0f1524;
+  border: 1px solid #1c2433;
+  border-radius: 12px;
+  padding: 10px;
+  z-index: 1300;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+}
+
+.dateRangeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  text-transform: capitalize;
+}
+
+.dateRangeWeekRow,
+.dateRangeGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.dateRangeWeekRow {
+  margin-bottom: 6px;
+}
+
+.dateRangeWeekRow span {
+  text-align: center;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.dateCell {
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #e6eaf2;
+  cursor: pointer;
+}
+
+.dateCell:hover {
+  border-color: #b84d06;
+}
+
+.dateCell.inRange {
+  background: rgba(42, 92, 255, 0.28);
+}
+
+.dateCell.edge {
+  background: #b84d06;
+  border-color: #b84d06;
+}
+
+.dateCell.empty {
+  visibility: hidden;
+}
+
+.dateRangeFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.checkinInfoCard {
+  margin-top: 12px;
+  border: 1px solid #1c2433;
+  border-radius: 12px;
+  background: #0f1524;
+  padding: 16px;
+  max-width: 720px;
+}
+
+.checkinInfoList {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.checkinInfoList div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 10px;
+}
+
+.checkinInfoList dt {
+  margin: 0;
+  opacity: 0.75;
+}
+
+.checkinInfoList dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.checkinRulesCard {
+  margin-top: 12px;
+  border: 1px solid #1c2433;
+  border-radius: 12px;
+  background: #0f1524;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkinRulesHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.checkinRulesList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.checkinRuleItem {
+  border: 1px solid #1c2433;
+  border-radius: 10px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 54px 1fr 1fr 1fr auto auto auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.checkinRuleOrder {
+  opacity: 0.7;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.checkboxLabel input {
+  width: 16px;
+  height: 16px;
+}
+
+.checkinRuleActions {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.checkinRulesErrors {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.dashboardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.eventCard {
+  height: 420px;
+  border: 1px solid #1c2433;
+  border-radius: 14px;
+  background: #0f1524;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+}
+
+.eventCardMedia {
+  background: #0b0f19;
+  border-bottom: 1px solid #1c2433;
+}
+
+.eventCardMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.eventCardBannerFallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: linear-gradient(140deg, #1d2d59 0%, #b84d06 50%, #57d6c1 100%);
+  color: #f7faff;
+  text-align: center;
+}
+
+.eventCardBannerFallback span {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.eventCardBody {
+  padding: 12px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+}
+
+.eventCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.eventCardHeader h3 {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.eventStatus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid #1c2433;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.eventStatus.draft { background: #1f2937; }
+.eventStatus.published { background: #102318; border-color: #1c4a2d; }
+.eventStatus.cancelled { background: #2a1620; border-color: #5a1f2f; }
+.eventStatus.finished { background: #2c2411; border-color: #5a4b1f; }
+
+.eventMeta {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.eventMeta div {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.eventMeta dt {
+  margin: 0;
+  font-size: 12px;
+  opacity: 0.75;
+}
+
+.eventMeta dd {
+  margin: 0;
+  font-size: 13px;
+}
+
+.eventCardActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.skeletonCard {
+  border-style: dashed;
+}
+
+.skeletonCard .eventCardMedia,
+.skeletonCard .eventCardBody {
+  background: linear-gradient(110deg, #141d30 8%, #1c273e 18%, #141d30 33%);
+  background-size: 200% 100%;
+  animation: dashboardSkeleton 1.2s linear infinite;
+}
+
+@keyframes dashboardSkeleton {
+  to {
+    background-position-x: -200%;
+  }
+}
+
+@media (max-width: 980px) {
+  .toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .eventsToolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .eventsToolbar .dateRangePicker {
+    width: 100%;
+    justify-self: stretch;
+    grid-column: span 2;
+  }
+
+  .dateFilters {
+    grid-column: span 2;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .dateRangePopover {
+    right: auto;
+    left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid #1c2433;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  .eventDetailsBannerWrap {
+    height: 180px;
+  }
+
+  .eventDetailsContent {
+    grid-template-columns: 1fr;
+  }
+
+  .eventPurchaseForm {
+    grid-template-columns: 1fr;
+  }
+
+  .eventDetailsActions {
+    justify-content: flex-start;
+  }
+
+  .eventSettingsMenu {
+    right: auto;
+    left: 0;
+  }
+
+  .checkinInfoList div {
+    grid-template-columns: 1fr;
+  }
+
+  .checkinRuleItem {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .checkinRuleActions {
+    flex-wrap: wrap;
+  }
+
+  .dashboardGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .eventCard {
+    height: 400px;
+  }
+}
